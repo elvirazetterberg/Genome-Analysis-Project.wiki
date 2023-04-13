@@ -1,8 +1,42 @@
-Canu
-- only PacBio reads
-- quast with reference genome: https://www.ncbi.nlm.nih.gov/data-hub/genome/?taxon=1352&reference_only=true
-- pilon for polishing
-- quast again
+# Long read assembly using Canu
+## Method
+The software Canu was used to assemble long reads to contigs. Both PacBio and Nanopore can be used for this, but I only used the PacBio reads. 
 
-Spades
+    canu -p $id -d $output genomeSize=3.2m -pacbio $read1 $read2 $read3 $read4 $read5 $read6
+
+The genome size was estimated from [NCBI](https://www.ncbi.nlm.nih.gov/assembly/GCA_001750885.1?fbclid=IwAR25imSWLgB5BLU5hMbR4eHxffVdyhgzOEsJAwZyn6tZYbkAao_zZbbpnP8) to 3.2 Mb.
+
+The complete code can be found in the following bash scripts:
+* loading
+* running
+* slurm job
+
+After assembly, the quality was assessed using quast (version 5.0.2) and a [reference genome](https://www.ncbi.nlm.nih.gov/data-hub/genome/?taxon=1352&reference_only=true) from ncbi. The reference is from a different strain, SRR24, and has a size of 2.9 Mb and consists of one chromosome and one plasmid which are covered by a contig each. Compared to our strain, which according to the paper on which this project is based contains one chromosome (around 2.8 Mb) and six plasmids. I therefore expect this reference to be good for the main chromosome and perhaps one plasmid, but I'm not sure how it will affect the other five plasmids.
+
+Quast on the original contigs gave the following report... 9 contigs etc. **TO BE CONTINUED**
+
+The quast bash scripts can be found here:
+* 
+*
+*
+
+# Polishing the long read assembly
+Pilon 1.24 was used to combine the illumina short reads with the long read PacBio assembly to polish it. Bwa (version 0.7.17) was used along with samtools (version 1.17) to prepare for pilon by mapping the illumina reads to the contigs, and then doing a file conversion. Finally, pilon was used to polish the contigs using the reads and return a corrected assembly.
+
+The code line to run pilon is below.
+
+    java -jar $PILON_HOME/pilon.jar --genome $contigs --frags $bwasortbam
+
+The flag --frags was used since it specifies that the reads are paired end, which ours are.
+
+The complete code can be found in the following scripts:
+* loading 
+* running
+* slurm job
+
+Again, quast was run to analyze the polished assembly. The results are analyzed below.
+
+BLA BLA BLA
+
+# Spades
 
