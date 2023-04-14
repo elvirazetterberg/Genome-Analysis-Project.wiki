@@ -14,6 +14,27 @@ The complete code can be found in the following bash scripts:
 After assembly, the quality was assessed using quast (version 5.0.2) and a [reference genome](https://www.ncbi.nlm.nih.gov/data-hub/genome/?taxon=1352&reference_only=true) from ncbi. The reference is from a different strain, SRR24, and has a size of 2.9 Mb and consists of one chromosome and one plasmid which are covered by a contig each. Compared to our strain, which according to the paper on which this project is based contains one chromosome (around 2.8 Mb) and six plasmids. I therefore expect this reference to be good for the main chromosome and perhaps one plasmid, but I'm not sure how it will affect the other five plasmids.
 
 Quast on the original contigs gave the following report... 9 contigs etc. **TO BE CONTINUED**
+- 9 contigs
+- N50 = 2 775 643 which is the length of the shortest contig that covers half of the genome when laying contigs end-to-end from the longest one. 
+- L50 = 1, meaning that it is the first contig laid out. This therefore seems to be a contig that represents the majority of the chromosome, also due to the size being similar to that of the reference. 
+- HOWEVER, quast gives misassemblies and lots of stuff unaligned (mostly relocations, some translocations, one inversion. See image below.
+- Misassemblies: 190, one contig, around 2.78 Mbp which is assumed to be the chromosome. The reference has a plasmid which seems to be correctly assembled.
+- unaligned report: Seems to be the plasmids.
+- Icarus: lots misassembled.
+- Icarus: contig viewer: one correctly assembled but more than 50% unaligned.
+
+<img width="403" alt="image" src="https://user-images.githubusercontent.com/92426357/232047601-5d9b765e-b6fb-4abf-8e66-311e526ac3e1.png">
+
+*Figure 1. Misassemblies plot from original assembly.*
+
+
+Assembly                       efaecium.contigs
+# fully unaligned contigs      3               
+Fully unaligned length         58690           
+# partially unaligned contigs  6               
+Partially unaligned length     502919          
+# N's                          0               
+
 
 The quast bash scripts can be found here:
 * 
@@ -38,5 +59,11 @@ Again, quast was run to analyze the polished assembly. The results are analyzed 
 
 BLA BLA BLA
 
-# Spades
+# Short read assembly
+https://github.com/ablab/spades/blob/spades_3.15.5/README.md
 
+Spades was run to create an assembly using illumina and nanopore reads. The --careful option was used to reduce mismatches and short indels. 
+
+    spades.py -1 $read1illumina -2 $read2illumina --nanopore $nanoreads -o $output --careful --tmp-dir $SNIC_TMP
+
+The quality was evaluated using quast again.
