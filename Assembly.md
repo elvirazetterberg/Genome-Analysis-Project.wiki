@@ -1,4 +1,4 @@
-# Long read assembly using Canu
+# Long Read Assembly
 ## Method
 The software Canu was used to assemble long reads to contigs. Both PacBio and Nanopore can be used for this, but I only used the PacBio reads. 
 
@@ -11,6 +11,7 @@ The complete code can be found in the following bash scripts:
 * running
 * slurm job
 
+## Quality Assessment
 After assembly, the quality was assessed using quast (version 5.0.2) and a [reference genome](https://www.ncbi.nlm.nih.gov/data-hub/genome/?taxon=1352&reference_only=true) from ncbi. The reference is from a different strain, SRR24, and has a size of 2.9 Mb and consists of one chromosome and one plasmid which are covered by a contig each. Compared to our strain, which according to the paper on which this project is based contains one chromosome (around 2.8 Mb) and six plasmids. I therefore expect this reference to be good for the main chromosome and perhaps one plasmid, but I'm not sure how it will affect the other five plasmids.
 
 Quast on the original contigs gave the following report... 9 contigs etc. **TO BE CONTINUED**
@@ -28,12 +29,12 @@ Quast on the original contigs gave the following report... 9 contigs etc. **TO B
 *Figure 1. Misassemblies plot from original assembly.*
 
 
-Assembly                       efaecium.contigs
-# fully unaligned contigs      3               
-Fully unaligned length         58690           
-# partially unaligned contigs  6               
-Partially unaligned length     502919          
-# N's                          0               
+Assembly                     efaecium.contigs
+fully unaligned contigs      3               
+Fully unaligned length       58690           
+partially unaligned contigs  6               
+Partially unaligned length   502919          
+N's                          0               
 
 
 The quast bash scripts can be found here:
@@ -41,7 +42,8 @@ The quast bash scripts can be found here:
 *
 *
 
-# Polishing the long read assembly
+# Polishing the Long Read Assembly
+## Method
 Pilon 1.24 was used to combine the illumina short reads with the long read PacBio assembly to polish it. Bwa (version 0.7.17) was used along with samtools (version 1.17) to prepare for pilon by mapping the illumina reads to the contigs, and then doing a file conversion. Finally, pilon was used to polish the contigs using the reads and return a corrected assembly.
 
 The code line to run pilon is below.
@@ -55,15 +57,26 @@ The complete code can be found in the following scripts:
 * running
 * slurm job
 
+## Quality Assessment
 Again, quast was run to analyze the polished assembly. The results are analyzed below.
 
 BLA BLA BLA
 
-# Short read assembly
+# Short Read Assembly
+## Method
 https://github.com/ablab/spades/blob/spades_3.15.5/README.md
 
 Spades was run to create an assembly using illumina and nanopore reads. The --careful option was used to reduce mismatches and short indels. 
 
     spades.py -1 $read1illumina -2 $read2illumina --nanopore $nanoreads -o $output --careful --tmp-dir $SNIC_TMP
 
+## Quality Assessment
 The quality was evaluated using quast again.
+
+
+# Choosing the Best Assembly
+
+# Structural and Functional Annotation
+
+
+
