@@ -87,8 +87,6 @@ artemis act
 - nothing maps to the plasmid in the artemis act plot
 - flipped compared to mummerplot. look at the smaller inverted region.
 
-# Synteny Comparison
-
 # Choosing the Best Assembly
 
 # Structural and Functional Annotation
