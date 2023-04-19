@@ -73,6 +73,21 @@ Spades was run to create an assembly using illumina and nanopore reads. The --ca
 ## Quality Assessment
 The quality was evaluated using quast again.
 
+- why the same misassemblies plots from quast but diff mummer?
+- spades mummer better
+- spades more contigs (less contiguous)
+- spades from quast report less of genome
+- pilon (after canu): seems to be an inversion of our bacterial genome
+- visualize blast
+
+# Synteny Comparison
+mummerplot # maybe improve using flags. Comments in the run script
+blast.
+artemis act
+- nothing maps to the plasmid in the artemis act plot
+- flipped compared to mummerplot. look at the smaller inverted region.
+
+# Synteny Comparison
 
 # Choosing the Best Assembly
 
