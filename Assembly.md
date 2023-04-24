@@ -7,9 +7,9 @@ The software Canu was used to assemble long reads to contigs. Both PacBio and Na
 The genome size was estimated from [NCBI](https://www.ncbi.nlm.nih.gov/assembly/GCA_001750885.1?fbclid=IwAR25imSWLgB5BLU5hMbR4eHxffVdyhgzOEsJAwZyn6tZYbkAao_zZbbpnP8) to 3.2 Mb.
 
 The complete code can be found in the following bash scripts:
-* loading
-* running
-* slurm job
+* [loading](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/canu_load.sh)
+* [running](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/assemble_canu.sh)
+* [slurm job](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/job_canu.sh)
 
 ## Quality Assessment
 After assembly, the quality was assessed using quast (version 5.0.2) and a [reference genome](https://www.ncbi.nlm.nih.gov/data-hub/genome/?taxon=1352&reference_only=true) from ncbi. The reference is from a different strain, SRR24, and has a size of 2.9 Mb and consists of one chromosome and one plasmid which are covered by a contig each. Compared to our strain, which according to the paper on which this project is based contains one chromosome (around 2.8 Mb) and six plasmids. I therefore expect this reference to be good for the main chromosome and perhaps one plasmid, but I'm not sure how it will affect the other five plasmids.
@@ -38,12 +38,12 @@ N's                          0
 
 
 The quast bash scripts can be found here:
-* 
-*
-*
+* [loading](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/quast_load.sh)
+* [running](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/run_quast.sh)
+* [slurm job](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/job_quast.sh)
 
-# Polishing the Long Read Assembly
-## Method
+## Polishing the Long Read Assembly
+
 Pilon 1.24 was used to combine the illumina short reads with the long read PacBio assembly to polish it. Bwa (version 0.7.17) was used along with samtools (version 1.17) to prepare for pilon by mapping the illumina reads to the contigs, and then doing a file conversion. Finally, pilon was used to polish the contigs using the reads and return a corrected assembly.
 
 The code line to run pilon is below.
@@ -53,14 +53,20 @@ The code line to run pilon is below.
 The flag --frags was used since it specifies that the reads are paired end, which ours are.
 
 The complete code can be found in the following scripts:
-* loading 
-* running
-* slurm job
+* [loading](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/pilon_load.sh)
+* [running](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/run_pilon.sh)
+* [slurm job](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/job_pilon.sh)
 
-## Quality Assessment
-Again, quast was run to analyze the polished assembly. The results are analyzed below.
+## Quality Assessment After Polishing
+Again, quast was run to analyze the polished assembly. The same base code was used for quast, but a different job submitted. The results are analyzed below.
+
+* [slurm job](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/job_quast_pilon.sh)
 
 BLA BLA BLA
+
+
+***
+
 
 # Short Read Assembly
 ## Method
@@ -69,6 +75,11 @@ https://github.com/ablab/spades/blob/spades_3.15.5/README.md
 Spades was run to create an assembly using illumina and nanopore reads. The --careful option was used to reduce mismatches and short indels. 
 
     spades.py -1 $read1illumina -2 $read2illumina --nanopore $nanoreads -o $output --careful --tmp-dir $SNIC_TMP
+
+The full code can be found via the following links:
+* [loading](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/spades_load.sh)
+* [running](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/run_spades.sh)
+* [slurm job](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/job_spades.sh)
 
 ## Quality Assessment
 The quality was evaluated using quast again.
@@ -80,16 +91,43 @@ The quality was evaluated using quast again.
 - pilon (after canu): seems to be an inversion of our bacterial genome
 - visualize blast
 
+The job to run quast on the spades assembly can be found via the following link:
+* [slurm job](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/job_quast_spades.sh)
+
+
+***
+
+
 # Synteny Comparison
-mummerplot # maybe improve using flags. Comments in the run script
+mummerplot -- maybe improve using flags. Comments in the run script
 blast.
 artemis act
 - nothing maps to the plasmid in the artemis act plot
 - flipped compared to mummerplot. look at the smaller inverted region.
 
+Code:
+* [loading](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/mummer_load.sh)
+* [running](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/run_mummer.sh)
+* [slurm job](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/job_mummer.sh)
+
+***
+
+
 # Choosing the Best Assembly
+The long read assembly created using PacBio reads and the canu assembler, polished with Illumina short reads, was chosen as the best assembly. It had the fewest contigs, making it more reliable in term of ... 
 
 # Structural and Functional Annotation
+The software Prokka was used for structural and functional annotation. After loading, it was run using the following line:
 
+    prokka --outdir $out --prefix annotated_genome --genus Enterococcus --species faecium --strain E745 $contigs
+
+Where out and contigs are variables containing paths to the output directory and polished canu assembly, respectively.
+
+The complete code can be found in the following bash scripts:
+* [loading](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/prokka_load.sh)
+* [running](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/run_prokka.sh)
+* [slurm job](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/job_prokka.sh)
+
+- visualize with artemis
 
 
