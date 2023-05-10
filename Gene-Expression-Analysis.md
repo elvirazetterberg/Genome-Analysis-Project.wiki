@@ -14,3 +14,10 @@ Count mapping (how many mRNA reads are mapped to each gene in the genome, for BH
 
 Visualize counts using DESeq2
 - using Rstudio though terminal
+
+
+# Deseq
+- p < 0.001
+- -1 < log2 fold change < 1 (fold change greater than 2 or smaller than 0.5, as said in the paper)
+- get 1393 significant genes
+
