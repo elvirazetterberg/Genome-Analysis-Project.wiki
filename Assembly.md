@@ -10,6 +10,26 @@ The complete code can be found in the following bash scripts:
 * [loading](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/load_canu.sh)
 * [running](https://github.com/elvirazetterberg/Genome-Analysis-Project/blob/main/code/run_canu.sh)
 
+## Output analysis
+The file efaecium.contigs.layout.tigInfo contained statistics on the coverage, 
+
+sugRept = suggested repeat
+sugBubb = suggested bubble
+sucCirc = suggested circle??
+numChildren = number of children
+
+
+#tigID	tigLen	coverage	tigClass	sugRept	sugBubb	sugCirc	numChildren
+1	2775643	38.08	contig	no	no	yes	12824
+3	230627	25.32	contig	no	no	yes	711
+4	17545	8.60	contig	no	no	no	23
+5	40016	30.56	contig	no	no	yes	156
+6	16055	9.88	contig	no	no	yes	22
+7	16470	4.88	contig	no	no	yes	10
+8	25090	7.91	contig	no	no	no	32
+9	28215	14.00	contig	no	no	no	51
+11	9787	2.21	contig	no	yes	no	4
+
 ## Quality Assessment
 After assembly, the quality was assessed using quast (version 5.0.2) and a [reference genome](https://www.ncbi.nlm.nih.gov/data-hub/genome/?taxon=1352&reference_only=true) from ncbi. The reference is from a different strain, SRR24, and has a size of 2.9 Mb. It consists of one chromosome and one plasmid which are covered by a contig each. This should be kept in mind compared to our strain, which according to the paper on which this project is based contains one chromosome (around 2.8 Mb) and six plasmids. I therefore expect this reference to be good for the main chromosome and perhaps one plasmid, but I'm not sure how it will affect the other five plasmids.
 
